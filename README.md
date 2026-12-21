@@ -1,49 +1,112 @@
-# Titanic Survival Prediction (Demo)
+# 🚢 Titanic Survival Prediction
 
-A minimal full‑stack example that shows a React frontend and a FastAPI backend.  
-The app does **not** require any external data files or ML models; a tiny heuristic
-function is used for live predictions.
+## 📌 Project Overview
+Titanic Survival Prediction is a beginner-level Machine Learning project that predicts whether a passenger survived the Titanic disaster based on passenger information such as age, gender, ticket class, fare, and family members.
 
-## Project Structure
-```
-frontend/
-  src/
-    App.jsx          <-- interactive React component
-    main.jsx         <-- renders App
-  index.html
-  package.json
-backend/
-  main.py            <-- FastAPI service with a dummy model
-  requirements.txt
-README.md
-```
+The project uses a **Random Forest Classifier** to predict passenger survival.
 
-## Running locally
+## 🎯 Objectives
+- Analyze the Titanic passenger dataset.
+- Perform data cleaning and preprocessing.
+- Handle missing values.
+- Train a Machine Learning model.
+- Predict passenger survival.
+- Evaluate model performance.
 
-### Frontend
+## 🛠️ Technologies Used
+- Python
+- Pandas
+- NumPy
+- Scikit-learn
+- Random Forest Algorithm
+- Joblib
+
+## 📂 Dataset Features
+
+| Feature | Description |
+|---|---|
+| PassengerId | Unique passenger ID |
+| Pclass | Passenger ticket class |
+| Sex | Gender |
+| Age | Passenger age |
+| SibSp | Siblings/Spouses aboard |
+| Parch | Parents/Children aboard |
+| Fare | Ticket fare |
+| Embarked | Boarding port |
+| Survived | Survival status (Target) |
+
+## ⚙️ Project Workflow
+
+1. Import required libraries.
+2. Load the Titanic dataset.
+3. Perform Exploratory Data Analysis.
+4. Handle missing values.
+5. Select important features.
+6. Encode categorical variables.
+7. Split data into training and testing sets.
+8. Train the Random Forest model.
+9. Evaluate model accuracy.
+10. Predict passenger survival.
+
+## 🚀 Installation
+
+Install the required libraries:
+
 ```bash
-cd frontend
-npm install        # installs react, react-dom, vite
-npm run dev        # http://localhost:5173
+pip install pandas numpy scikit-learn joblib
 ```
 
-### Backend
+## ▶️ How to Run
+
+1. Clone this repository:
+
 ```bash
-cd backend
-python -m venv .venv
-source .venv/bin/activate
-pip install -r requirements.txt
-uvicorn main:app --reload   # http://localhost:8000
+git clone YOUR_GITHUB_REPOSITORY_URL
 ```
 
-The frontend works standalone (it uses its own simple heuristic).  
-If you want the React UI to call the backend, change the `predict` function in
-`App.jsx` to POST to `http://localhost:8000/api/v1/predict`.
+2. Open the project folder.
 
-## Security & Production Notes
-- This demo contains no secrets.
-- For production, replace the heuristic with a real trained model
-  (e.g., scikit‑learn pipeline serialized with joblib) and load it in
-  `backend/main.py`.
-- Serve the frontend through a static file server (e.g., Nginx) and place the
-  API behind a reverse proxy with TLS.
+3. Place `train.csv` inside the project folder.
+
+4. Run the Python file:
+
+```bash
+python titanic_survival_prediction.py
+```
+
+## 📊 Model Evaluation
+
+The model is evaluated using:
+
+- Accuracy Score
+- Confusion Matrix
+- Precision
+- Recall
+- F1-Score
+
+## 💾 Output
+
+The project generates:
+
+- Predicted survival status.
+- Survival probability.
+- Trained model file (`titanic_survival_model.pkl`).
+- Kaggle submission file (`submission.csv`), if `test.csv` is available.
+
+## 🔮 Future Improvements
+
+- Improve model accuracy through hyperparameter tuning.
+- Compare different Machine Learning algorithms.
+- Add data visualization.
+- Develop an interactive web application using Streamlit.
+
+## 👨‍💻 Author
+
+**Aryan Chauhan**
+
+Computer Science (Data Science) Student  
+Galgotias University
+
+---
+
+⭐ If you find this project useful, don't forget to star the repository!
